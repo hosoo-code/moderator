@@ -81,7 +81,7 @@ export default function Home() {
           <h2 className="text-2xl font-semibold mb-3">Манай нийгэмлэгүүд</h2>
           <p className="text-white/50 mb-10 max-w-2xl">Тус тусад нь биш — доорх 7 группд <span className="text-gold font-medium">бүгдэд нь</span> модератор болохын тулд нэгтгэн <strong className="text-white">50,000₮</strong> төлнө.</p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <GroupCard name="Групп нэг" members="511K+" url="https://www.facebook.com/share/g/1MCwk7fZRE/" delay={0.1} />
+            <GroupCard name="Групп нэг" members="600K+" url="https://www.facebook.com/share/g/1MCwk7fZRE/" delay={0.1} />
             <GroupCard name="Групп хоёр" members="302K+" url="https://www.facebook.com/share/g/1Cw8bUo5jg/" delay={0.2} />
             <GroupCard name="Групп гурав" members="218K+" url="https://www.facebook.com/share/g/199eNksC84/" delay={0.3} />
             <GroupCard name="Групп дөрөв" members="144K+" url="https://www.facebook.com/share/g/1PKQQcEvXG/" delay={0.4} />
