@@ -37,8 +37,28 @@ export async function middleware(req: NextRequest) {
   );
 
   // Refreshes the session if expired, required for Server Components.
-  const { data } = await supabase.auth.getUser();
-  const hasSession = !!data.user;
+  //
+  // supabase.auth.getUser() makes a live network call to Supabase's auth
+  // server. That call has no built-in timeout, and Next.js middleware
+  // itself has no timeout guard either — if the request to Supabase ever
+  // stalls (cold start, network blip, etc.), the middleware just hangs
+  // until Vercel kills it with a 504 MIDDLEWARE_INVOCATION_TIMEOUT. Race
+  // it against a short timeout so a slow auth check fails safe (treated
+  // as "no session" -> redirected to login) instead of hanging the whole
+  // request.
+  const AUTH_CHECK_TIMEOUT_MS = 5_000;
+  let hasSession = false;
+  try {
+    const { data } = await Promise.race([
+      supabase.auth.getUser(),
+      new Promise<never>((_, reject) =>
+        setTimeout(() => reject(new Error("auth.getUser timed out")), AUTH_CHECK_TIMEOUT_MS)
+      ),
+    ]);
+    hasSession = !!data.user;
+  } catch {
+    hasSession = false;
+  }
 
   // Note: this only confirms a valid Supabase session exists. The actual
   // admin_users membership check happens in requireAdmin() inside each
