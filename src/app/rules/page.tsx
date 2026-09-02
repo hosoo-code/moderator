@@ -3,6 +3,14 @@ import { moderatorRules } from "@/db/schema";
 import { Shield, AlertTriangle, ArrowLeft } from "lucide-react";
 import Link from "next/link";
 
+// This page reads live data from the database. Without this, Next.js
+// tries to statically prerender it at build time, which means the build
+// itself has to connect to the database — if the build environment can't
+// reach it (e.g. DNS/network not available at build time), the whole
+// build fails with an ENOTFOUND error. Forcing it dynamic makes the query
+// run per-request at runtime instead, like the admin pages already do.
+export const dynamic = "force-dynamic";
+
 export default async function RulesPage() {
   const rules = await db.select().from(moderatorRules).orderBy(moderatorRules.orderIndex);
 
